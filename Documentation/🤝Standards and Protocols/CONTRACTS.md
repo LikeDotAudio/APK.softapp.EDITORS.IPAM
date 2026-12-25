@@ -116,3 +116,25 @@ The copies are generated. Do not edit them here. The source is `shared/` in the 
 ## Launcher entry and tests
 
 `display.json` names the launcher entry. `npm test` runs `node --test` (`package.json`).
+
+## Audit additions
+
+| Item | Content | Kept at |
+|---|---|---|
+| Block | `{type: 'ipam_scope', id: ipam_<scope in lower case>, scopeName, systems[]}` | `js/ipamModel.js:52` |
+| Subnet row (old blocks and table) | `cidr, vlan, name, gateway, allocated, total`; from the bench also `id, guid, vlanSystem, vlanGuid` | `js/ipamBench.js:78` |
+| Bench ids | VLAN `V<vid>`, subnet `S-<cidr, other than letters and digits to ->`; VLAN range 1..4094 | `js/ipamBench.js:41`, `js/ipamBench.js:103` |
+| Bench rows | VLAN `{id, kind: 'vlan', vlan_id, name}`; subnet `{id, kind: 'subnet', parent, cidr, name, gateway?, dns?, dhcp_start?, dhcp_end?}`; the answer to GET is `{items}` | `js/ipamBench.js:96` |
+| Delete limit | To bench removes only subnets this block planned when loaded | `js/ipamBench.js:119` |
+| URL parameter | `?bim=<url>`, then `window.APK_BIM_API`, then `/api/bim` | `js/ipamBench.js:25` |
+| Count rules | `countStates` default `good, kinda`; `suggestPrefix` default 24; a thing is counted once by MAC, serial or agent | `js/ipamDiscovered.js:51` |
+| Save meta | standalone file name is the block id | `js/ipamApp.js:194` |
+| Table ids | `ipam-subnets`, `ipam-discovered` | `js/ipamApp.js:306`, `js/ipamApp.js:84` |
+| Page class | `net-hidden` on `body` | `js/ipamApp.js:244` |
+| IFC | no IFC code in the page: the twin and Export IFC are the server's `site.ifc` | `js/ipamBench.js:156` |
+
+## Audit coverage
+
+Read in full: `js/ipamApp.js`, `js/ipamModel.js`, `js/ipamBench.js`, `js/ipamDiscovered.js` (long lines cut), `config/discovery.json`, `display.json`.
+Read in part: `index.html` (ids and script tags).
+Not read: `css/theme.css`, `package.json`, `README.md`, `tests/`, `vendor/`.
